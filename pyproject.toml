@@ -1,0 +1,112 @@
+[project]
+name = "quantsim-core"
+version = "0.1.0"
+description = "GPU-Accelerated Stochastic Market Simulator & Alpha Research Lab"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [
+    { name = "Richard Wu", email = "gwu188@gmail.com" }
+]
+keywords = [
+    "quantitative-finance",
+    "market-simulation",
+    "reinforcement-learning",
+    "gpu-acceleration",
+    "stochastic-processes",
+    "geometric-brownian-motion",
+    "ornstein-uhlenbeck",
+    "pairs-trading",
+    "financial-mathematics"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+dependencies = [
+    # --- The Compute Engine (GPU) ---
+    "tabulate>=0.9.0",
+    "torch==2.9.0",
+    "torch-geometric>=2.7.0",
+    "tqdm>=4.67.1",
+    "uvicorn>=0.37.0",
+    "numpy>=2.0.0", # Numerical operations (CPU fallback)
+    "scikit-learn>=1.7.0",
+    "scipy>=1.15.2",
+    "pyyaml>=6.0.2",
+    "requests>=2.32.3",
+    # --- Data & Storage ---
+    "streamlit>=1.50.0",
+    "streamlit-authenticator>=0.4.2",
+    "streamlit-bokeh>=3.7.1",
+    "streamlit-bokeh-events>=0.1.2",
+    "streamlit-option-menu>=0.4.0",
+    "streamlit-shadcn-ui>=0.1.18",
+    "polars>=1.36.0", # High-perf DataFrames (Zero-copy Arrow)
+    "pyarrow>=16.0.0", # Memory format for GNN data export
+    "pydantic>=2.7.0", # Strict configuration validation
+    # --- Visualization & UI (Streamlit Lab) ---
+    "plotly>=5.22.0", # Interactive Charts
+    "watchdog>=4.0.0", # Auto-reload for Streamlit
+    # --- Reinforcement Learning (Future Proofing) ---
+    "gymnasium>=1.2.3", # Standard RL Interface
+    "uuid>=1.30",
+]
+
+[project.urls]
+Homepage = "https://github.com/richwu/quantsimlab"
+Documentation = "https://github.com/richwu/quantsimlab/tree/main/docs"
+Repository = "https://github.com/richwu/quantsimlab"
+Issues = "https://github.com/richwu/quantsimlab/issues"
+
+# Development dependencies (new format)
+[dependency-groups]
+dev = [
+    "ruff>=0.4.0",           # Fast Linter (Rust-based)
+    "mypy>=1.10.0",          # Static Type Checking
+    "pytest>=8.2.0",         # Unit Testing
+    "black>=24.0.0",         # Formatter
+]
+
+# Note: Aliyun mirror can be the faster mirror for China users
+# If in China and need faster downloads, you can uncomment:
+# [[tool.uv.index]]
+# url = "https://mirrors.aliyun.com/pypi/simple"
+# default = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128" }]
+torchvision = [{ index = "pytorch-cu128" }]
+torchaudio = [{ index = "pytorch-cu128" }]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# --- Tool Configuration (uv) ---
+[tool.uv]
+# dev-dependencies moved to [dependency-groups] above (new format)
+
+# --- Tool Configuration ---
+
+[tool.ruff]
+# Optimize for 3.11+, 120 char line length for wide monitors
+target-version = "py312"
+line-length = 120
+select = ["E", "F", "B", "I"] # Pyflakes, pycodestyle, bugbear, isort
+
+[tool.hatch.build.targets.wheel]
+packages = ["quantsim"]
+
