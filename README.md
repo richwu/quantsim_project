@@ -123,7 +123,7 @@ QuantSim follows a **Data-Centric AI** architecture optimized for NVIDIA GPUs:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Clone the repository
-git clone https://github.com/RichardWu-Research/quantsim.git
+git clone https://github.com/richwu/quantsim.git
 cd quantsim
 
 # Create virtual environment and install dependencies
@@ -139,7 +139,7 @@ source .venv/bin/activate  # Linux/macOS
 
 ```bash
 # Clone the repository
-git clone https://github.com/RichardWu-Research/quantsim.git
+git clone https://github.com/richwu/quantsim.git
 cd quantsim
 
 # Create and activate virtual environment
@@ -279,7 +279,7 @@ If you use QuantSimLab in your research, please cite:
   title = {QuantSimLab: GPU-Accelerated Stochastic Market Environment for Algorithmic Trading Research},
   year = {2025},
   publisher = {GitHub},
-  url = {https://github.com/RichardWu-Research/quantsimlab},
+  url = {https://github.com/richwu/quantsimlab},
   version = {0.1.0},
   email = {gwu188@gmail.com}
 }

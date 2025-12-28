@@ -56,3 +56,9 @@ Thumbs.db
 *.so
 *.dylib
 *.dll
+
+# UV package manager
+uv.lock
+
+# Python version files
+.python-version
