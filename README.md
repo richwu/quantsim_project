@@ -123,7 +123,7 @@ QuantSim follows a **Data-Centric AI** architecture optimized for NVIDIA GPUs:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Clone the repository
-git clone https://github.com/richwu/quantsim.git
+git clone https://github.com/richwu/quantsim_project.git
 cd quantsim
 
 # Create virtual environment and install dependencies
@@ -139,7 +139,7 @@ source .venv/bin/activate  # Linux/macOS
 
 ```bash
 # Clone the repository
-git clone https://github.com/richwu/quantsim.git
+git clone https://github.com/richwu/quantsim_project.git
 cd quantsim
 
 # Create and activate virtual environment
